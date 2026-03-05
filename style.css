@@ -1,0 +1,352 @@
+:root {
+  --font-redonda: 'Quicksand', sans-serif;
+  --laranja: #ff9f43;
+  --branco-fantasma: #f9f9f9;
+}
+
+/*Resets globais*/
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: var(--font-redonda);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+/*Display flex*/
+.flex {
+  display: flex;
+
+  &.wrap {
+    flex-flow: row wrap;
+  }
+  &.col {
+    flex-flow: column;
+    &.wrap {
+      flex-flow: column wrap;
+    }
+  }
+}
+
+/*Container de espaçamento*/
+.container {
+  padding: 0 2rem;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/*Logo guma para todas as futuras páginas*/
+h1 {
+  font-family: var(--font-redonda);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.05rem;
+  color: #2d3436;
+}
+
+/*Header*/
+.header {
+  background-color: var(--branco-fantasma);
+  box-shadow: 0 0.21rem 0.6rem 0 rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding-bottom: 2rem;
+
+  & .header-div {
+    text-transform: uppercase;
+    font-weight: 500;
+    justify-content: space-between;
+    padding-top: 2rem;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+/*Header - modificação da lista suspensa*/
+.header-lista {
+  font-size: 1.4rem;
+  gap: 2.5rem;
+  list-style: none;
+  letter-spacing: 0.2rem;
+
+  & .header-item-lista {
+    position: relative;
+
+    &:hover > ul {
+      display: flex;
+    }
+
+    /*Modifcações da lista e item lista*/
+    & ul {
+      list-style: none;
+      display: none;
+      position: absolute;
+      flex-flow: column;
+      gap: 0;
+      padding: 0.8rem 0;
+      width: max-content;
+      background-color: #f9f9f9;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 2.4rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 159, 67, 0.4);
+      box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.08);
+
+      & li {
+        border-bottom: solid 1px rgba(0, 0, 0, 0.03);
+        padding: 0.8rem 2rem;
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  /*Modifcações das ancoras*/
+  & a {
+    text-decoration: none;
+    color: #2d3436;
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--laranja);
+      transition: width 0.3s ease;
+    }
+
+    &:hover,
+    &:active {
+      color: var(--laranja);
+      transform: translateY(-2px);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/*Seção hero - foto dos cães e logo e frase de entrada*/
+.abertura {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
+    url('../imagens/dogs.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 500px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  & .abertura-div {
+    max-width: 600px;
+    & .texto-abertura {
+      font-size: 2.5rem;
+      color: var(--laranja);
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    & .abertura-titulo {
+      font-size: 5.4rem;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      line-height: 1.1;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  }
+}
+
+/*Definindo o display da seção com 3 colunas*/
+.hero-div {
+  /*Definindo o display*/
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  padding-top: 6rem;
+}
+
+/*modificação dos cartões dessas colunas*/
+.cartao {
+  background-color: #ffffff;
+  padding: 3.5rem 2.5rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 159, 67, 0.15);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px); /* Efeito de levante no hover */
+    box-shadow: 0 1.5rem 4rem rgba(255, 158, 67, 0.514);
+    border-color: var(--laranja);
+  }
+
+  & .icone {
+    /*Alinhando com flex todos os itens dentro dos cartões*/
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255, 159, 67, 0.1);
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: var(--laranja);
+
+    & svg {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  & .titulo-cartao {
+    font-size: 2.2rem;
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  & .texto-cartao {
+    font-size: 1.5rem;
+    color: #636e72;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+}
+
+/*Modificações da parte de conheça as raças - talvez no futuro vire um carrosel com mais algumas raças*/
+.racas {
+  padding-top: 6rem;
+}
+
+/*deixando a criação e colunas*/
+.racas-div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding-top: 6rem;
+
+  & .cartao-raca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #edeeed;
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 159, 67, 0.15);
+    overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.253);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 1.5rem 4rem rgba(255, 158, 67, 0.26);
+      border-color: var(--laranja);
+    }
+
+    & .texto-raca {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 1rem;
+
+      & h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #212121;
+        text-align: center;
+        padding: 1rem 0;
+      }
+
+      & p {
+        text-align: justify;
+        font-size: 1.4rem;
+        color: #666;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+        padding: 1rem;
+      }
+    }
+  }
+
+  & img {
+    width: 100%;
+    height: 25rem;
+    object-fit: cover; /*parecido como o background-size: cover, mas serve para tags <img> em vez de imagens de plano de fundo*/
+    display: block;
+  }
+}
+
+/*Modificação dos botões de saiba mais*/
+.btn-mais {
+  background-color: #ff9e439f;
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--laranja);
+  }
+}
+
+.footer {
+  background-color: var(--branco-fantasma);
+  padding: 6rem 0;
+}
+
+.rodape {
+  justify-content: space-between;
+  gap: 10rem;
+  line-height: 1.6;
+  text-align: justify;
+
+  & .rodape-titulo {
+    font-weight: 600;
+    font-size: 2.2rem;
+  }
+
+  & .rodape-link {
+    color: #1a77a4;
+  }
+
+  & .rodape-icone-email {
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+}
